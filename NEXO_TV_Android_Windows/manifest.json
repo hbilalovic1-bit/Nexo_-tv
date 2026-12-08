@@ -1,0 +1,10 @@
+{
+  "name": "NEXO TV",
+  "short_name": "NEXO TV",
+  "description": "NEXO TV — vaša televizija na jednom mestu.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081426",
+  "theme_color": "#081426",
+  "icons": []
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="NEXO TV — televizija na jednom mestu.">
+  <title>NEXO TV</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NEXO TV početna">
+        <span class="brand-mark">N</span><span>NEXO <b>TV</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <button class="nav-item active" data-view="home">⌂ <span>Početna</span></button>
+        <button class="nav-item" data-view="channels">▣ <span>Kanali</span></button>
+        <button class="nav-item" data-view="guide">▦ <span>TV vodič</span></button>
+        <button class="nav-item" data-view="about">ⓘ <span>O aplikaciji</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="live-dot"></span><span>Vaša televizija</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="home">NEXO <b>TV</b></button>
+        <div class="topbar-spacer"></div>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Pretraži kanale..." aria-label="Pretraži kanale">
+        </label>
+        <button class="profile-button" title="Profil">👤</button>
+      </header>
+
+      <section id="homeView" class="view active-view">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="live-dot"></span> DOBRO DOŠLI</span>
+            <h1>Dobro došli na<br><span>NEXO TV</span></h1>
+            <p>Svi vaši omiljeni programi na jednom mestu.</p>
+            <button class="primary-button" id="browseChannels">Istraži kanale <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="screen-card"><div class="screen-logo">NEXO <b>TV</b></div><div class="screen-line"></div><small>YOUR WORLD. YOUR TELEVISION.</small></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><span class="section-kicker">IZABERI ŠTA GLEDAŠ</span><h2>Naši kanali</h2></div>
+            <button class="text-button" data-view="channels">Svi kanali →</button>
+          </div>
+          <div id="featuredChannels" class="channel-grid"></div>
+        </section>
+
+        <section class="section-block guide-preview">
+          <div class="section-heading">
+            <div><span class="section-kicker">ŠTA JE NA PROGRAMU</span><h2>TV raspored</h2></div>
+            <button class="text-button" data-view="guide">Ceo raspored →</button>
+          </div>
+          <div id="homeSchedule" class="schedule-list"></div>
+        </section>
+      </section>
+
+      <section id="channelsView" class="view">
+        <div class="page-heading"><span class="section-kicker">NEXO TV MREŽA</span><h1>Televizijski kanali</h1><p>Izaberite kanal da otvorite plejer.</p></div>
+        <div id="allChannels" class="channel-grid"></div>
+      </section>
+
+      <section id="guideView" class="view">
+        <div class="page-heading"><span class="section-kicker">PROGRAMSKA ŠEMA</span><h1>TV vodič</h1><p>Primer rasporeda — termine i emisije možete kasnije prilagoditi.</p></div>
+        <div id="fullSchedule" class="schedule-list"></div>
+      </section>
+
+      <section id="aboutView" class="view">
+        <div class="page-heading"><span class="section-kicker">O NAMA</span><h1>O NEXO TV</h1></div>
+        <div class="about-card">
+          <div class="about-logo">NEXO <b>TV</b></div>
+          <p>NEXO TV je vaš početni centar za televizijske kanale, zabavu, vesti, muziku i sport.</p>
+          <p class="muted">Ovo je početna verzija aplikacije. Kanali su trenutno demonstracioni i neće prikazivati stvaran TV prenos dok ne dodate legalne video izvore.</p>
+          <div class="about-tags"><span>Android</span><span>Windows</span><span>Smart TV stil</span></div>
+        </div>
+      </section>
+
+      <footer>© <span id="year"></span> NEXO TV <span>•</span> Vaša televizija</footer>
+    </main>
+  </div>
+
+  <div class="player-modal" id="playerModal" aria-hidden="true">
+    <div class="player-window">
+      <div class="player-header"><div><span class="live-dot"></span><strong id="playerTitle">NEXO 1</strong></div><button id="closePlayer" class="close-button" aria-label="Zatvori">✕</button></div>
+      <video id="videoPlayer" controls playsinline></video>
+      <div class="player-info"><h2 id="playerProgram">Dobro došli na NEXO TV</h2><p id="playerDescription">Ovde će se prikazivati izabrani kanal.</p></div>
+      <p class="player-note">Demo plejer. Za stvarno emitovanje dodajte legalan HLS/MP4 video izvor u datoteku <code>js/app.js</code>.</p>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
